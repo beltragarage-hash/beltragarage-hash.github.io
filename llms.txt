@@ -3,6 +3,7 @@
 > Sito personale di Beltra, un maker che progetta e costruisce elettronica, attrezzature per il sim racing, robot e macchine per la stampa 3D. I progetti principali sono la scheda BG29 per il volante Logitech G29 e un volante in stile Le Mans Hypercar. Sito in italiano, con una home in inglese.
 
 Il codice e la documentazione stanno su GitHub: https://github.com/beltragarage-hash
+Canale YouTube con i video dei progetti: https://www.youtube.com/@BeltraGarage
 La scheda BG29 è un prototipo: i dati di produzione (Gerber, schema, distinta) non sono pubblicati.
 Licenza: CC BY-NC-SA 4.0 (uso personale e modifiche sì, vendita no senza permesso).
 
