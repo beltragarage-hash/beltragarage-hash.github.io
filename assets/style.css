@@ -43,7 +43,7 @@ p{margin:0 0 1em;max-width:68ch}
 .top{position:sticky;top:0;z-index:10;border-bottom:2px solid var(--lime)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
 .brand{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:20px;line-height:1;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand img{width:40px;height:40px;border-radius:4px}
+.brand img{height:38px;width:auto;display:block}
 .brand i{font-style:normal;color:var(--lime)}
 .brand b{color:transparent;-webkit-text-stroke:1px var(--ink)}
 .nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-weight:600;font-size:16px}
@@ -132,7 +132,7 @@ body{-webkit-tap-highlight-color:rgba(207,255,0,.25);text-size-adjust:100%;-webk
   body{font-size:16px}
   .band{padding:32px 16px}
   .top .wrap{padding:8px 16px}
-  .brand{font-size:17px}.brand img{width:36px;height:36px}
+  .brand img{height:30px}
   h1{font-size:clamp(28px,8.4vw,38px)}
   h2{font-size:clamp(23px,6.6vw,30px)}
   .out{-webkit-text-stroke-width:1.2px}
