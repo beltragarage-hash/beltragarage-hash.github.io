@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheda BG29 · Beltra Garage</title>
+<meta name="description" content="BG29: scheda con ESP32 che sostituisce l'elettronica del volante Logitech G29, legge pulsanti ed encoder e mostra la telemetria di Gran Turismo 7 su un display Nextion via Wi-Fi.">
+<link rel="canonical" href="https://beltragarage-hash.github.io/bg29.html">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:image" content="https://beltragarage-hash.github.io/assets/logo.png">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","additionalType":"https://schema.org/Product",
+ "name":"BG29 Sim-Racing","alternateName":"Scheda BG29",
+ "url":"https://beltragarage-hash.github.io/bg29.html",
+ "description":"Scheda elettronica con ESP32 per il volante Logitech G29: legge pulsanti ed encoder e porta la telemetria di Gran Turismo 7 su un display Nextion da 3,5 pollici via Wi-Fi. Prototipo in sviluppo; i dati di produzione non sono pubblicati.",
+ "creativeWorkStatus":"Prototipo",
+ "author":{"@type":"Person","name":"Beltra","url":"https://beltragarage-hash.github.io/"},
+ "keywords":"sim racing, Logitech G29, ESP32, Gran Turismo 7, telemetria, Nextion, button box"}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Salta al contenuto</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span><i>BELTRA</i> <b>GARAGE</b></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <nav class="nav" id="nav" aria-label="Menu principale">
+    <a href="index.html">Home</a>
+    <a href="bg29.html" aria-current="page">Scheda BG29</a>
+    <a href="volante.html">Volante LMH</a>
+    <a href="diario.html">Diario</a>
+    <a href="sostieni.html">Sostieni</a>
+    <a href="contatti.html">Contatti</a>
+    <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+  </nav>
+</div></header>
+
+<main id="contenuto">
+<section class="band hero dark"><div class="wrap">
+  <div>
+    <span class="tag">Prototipo in sviluppo</span>
+    <h1><span class="lime">BG29:</span> il cervello del volante G29</h1>
+    <p>Una scheda elettronica che ho progettato per il Logitech G29. Sostituisce l'elettronica originale del volante, legge pulsanti ed encoder e aggiunge un cruscotto con la telemetria di Gran Turismo 7, ricevuta direttamente dalla PlayStation via Wi-Fi.</p>
+    <div class="btns"><a class="btn" href="#come-funziona">Come funziona</a><a class="btn ghost" href="#download">Download</a></div>
+  </div>
+  <figure style="margin:0"><img src="assets/bg29.svg" alt="Disegno della scheda BG29 con ESP32-S3, shift register e connettori" width="600" height="400"></figure>
+</div></section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section class="band" id="modello-3d"><div class="wrap split">
+  <div>
+    <h2>Modello 3D</h2>
+    <p>Qui potrai ruotare e ingrandire la scheda con il mouse o con il dito. Il modello è solo da guardare: finché la BG29 è un prototipo, i file di produzione restano privati.</p>
+    <p class="note">Il visualizzatore arriva con l'esportazione 3D da EasyEDA.</p>
+  </div>
+  <div class="viewer" role="img" aria-label="Spazio per il visualizzatore 3D della scheda">Visualizzatore 3D<br>in arrivo</div>
+</div></section>
+
+<section class="band dark" id="versioni"><div class="wrap">
+  <h2>Le versioni</h2>
+  <div class="grid">
+    <article class="card"><div class="status">Montata e funzionante</div><h3>v1</h3><p>La prima scheda, con un ESP32-C3 integrato. Lavora con la base G29: pulsanti, display e telemetria.</p></article>
+    <article class="card"><div class="status">In arrivo</div><h3>v3.3</h3><p>La nuova versione con ESP32-S3: più ingressi, encoder e LED, connettori tutti accessibili dall'alto.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="come-funziona"><div class="wrap split">
+  <div>
+    <h2>Come funziona</h2>
+    <ol class="steps">
+      <li>La scheda si collega alla base del G29 con il connettore originale a 7 pin: la base le dà l'alimentazione e riceve i pulsanti.</li>
+      <li>L'ESP32 si collega al Wi-Fi di casa e chiede a GT7 la telemetria.</li>
+      <li>Il gioco manda 60 pacchetti al secondo: la scheda li decifra e calcola giri, marcia, tempi, delta sul giro migliore, carburante e temperatura delle gomme.</li>
+      <li>I dati vanno al display del cruscotto, aggiornando solo quello che cambia, così lo schermo resta fluido.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Cosa fa</h2>
+    <ul class="facts">
+      <li><strong>Pulsanti ed encoder</strong> del volante, letti dalla base G29.</li>
+      <li><strong>Cruscotto GT7</strong> su display Nextion da 3,5": barra giri con punto di cambiata, marcia, velocità, pedali, tempi, delta, carburante, gomme e spie TCS, ASM e ABS.</li>
+      <li><strong>Logo Beltra Garage</strong> sul display quando non si è in pista.</li>
+      <li><strong>Configurazione Wi-Fi</strong> dal telefono o dalla USB.</li>
+      <li><strong>Aggiornamento del firmware via Wi-Fi</strong>, senza smontare il volante.</li>
+      <li><strong>Avvio graduale:</strong> aspetta che la base finisca di calibrarsi prima di accendere tutto.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band dark" id="video"><div class="wrap split">
+  <div><h2>Video</h2><p class="soft">La scheda al lavoro sul simulatore: il video arriverà sul canale YouTube di Beltra Garage.</p></div>
+  <div class="video">Video in arrivo</div>
+</div></section>
+
+<section class="band" id="download"><div class="wrap">
+  <h2>Download</h2>
+  <p>La BG29 è ancora un prototipo, quindi i dati di produzione (Gerber, schema, distinta dei componenti) non sono pubblicati.</p>
+  <div class="grid">
+    <article class="card"><h3>Firmware ESP32</h3><p>Lo sketch del cruscotto GT7 con decifratura della telemetria e configurazione Wi-Fi.</p><p class="note">Pubblicazione da decidere.</p></article>
+    <article class="card"><h3>Script del simulatore</h3><p>Gli script Python per provare il cruscotto anche senza la PlayStation accesa.</p><p class="note">Pubblicazione da decidere.</p></article>
+  </div>
+  <p style="margin-top:20px"><a class="btn ghost" href="https://github.com/beltragarage-hash">Vai al repository GitHub</a></p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><strong>BELTRA GARAGE</strong><br>Progetti fatti in casa di elettronica, sim racing e stampa 3D.</div>
+  <div><strong>Link</strong><br><a href="https://github.com/beltragarage-hash">GitHub</a> · <a href="sostieni.html">Sostieni</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></div>
+  <div><strong>Licenza</strong><br>Uso personale libero, vendita non consentita. <a href="licenza.html">Dettagli sulla licenza</a></div>
+</div></footer>
+<script>
+{const b=document.querySelector(".menu"),n=document.getElementById("nav");if(b&&n){b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);n.classList.toggle("open",o)});n.addEventListener("click",e=>{if(e.target.closest("a")){b.setAttribute("aria-expanded","false");n.classList.remove("open")}})}document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus()}});document.documentElement.classList.add("js")}
+</script>
+</body>
+</html>

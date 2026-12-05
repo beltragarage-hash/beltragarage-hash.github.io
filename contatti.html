@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti e lista d'attesa · Beltra Garage</title>
+<meta name="description" content="Contatta Beltra Garage o iscriviti alla lista d'attesa per sapere quando sarà disponibile il kit della scheda BG29.">
+<link rel="canonical" href="https://beltragarage-hash.github.io/contatti.html">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:image" content="https://beltragarage-hash.github.io/assets/logo.png">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ContactPage","name":"Contatti e lista d'attesa di Beltra Garage","url":"https://beltragarage-hash.github.io/contatti.html"}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Salta al contenuto</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span><i>BELTRA</i> <b>GARAGE</b></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <nav class="nav" id="nav" aria-label="Menu principale">
+    <a href="index.html">Home</a>
+    <a href="bg29.html">Scheda BG29</a>
+    <a href="volante.html">Volante LMH</a>
+    <a href="diario.html">Diario</a>
+    <a href="sostieni.html">Sostieni</a>
+    <a href="contatti.html" aria-current="page">Contatti</a>
+    <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+  </nav>
+</div></header>
+
+<main id="contenuto">
+<section class="band dark"><div class="wrap">
+  <h1>Contatti e lista d'attesa</h1>
+  <p>Vuoi sapere quando sarà pronto il kit della scheda BG29, o hai una domanda su un progetto? Lasciami un messaggio.</p>
+</div></section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section class="band"><div class="wrap split">
+  <form id="f" novalidate>
+    <label>Nome o soprannome (obbligatorio)<input name="nome" autocomplete="nickname" required aria-required="true"></label>
+    <label>Email (obbligatoria)<input name="email" type="email" autocomplete="email" required aria-required="true"></label>
+    <label>Motivo
+      <select name="motivo"><option>Lista d'attesa kit BG29</option><option>Domanda su un progetto</option><option>Altro</option></select>
+    </label>
+    <label>Messaggio (facoltativo)<textarea name="messaggio" rows="5"></textarea></label>
+    <label class="check"><input type="checkbox" name="consenso" required> <span>Ho letto l'<a href="privacy.html">informativa sulla privacy</a> e acconsento all'uso della mia email solo per questa richiesta.</span></label>
+    <button class="btn" type="submit">Invia</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+  <div>
+    <h2>Il kit della BG29</h2>
+    <p>L'idea è un kit per chi ama smanettare: la scheda per il volante, con lo sgancio rapido da stampare. Per ora la scheda è un prototipo, quindi non ci sono date né prezzi.</p>
+    <p>Chi si iscrive alla lista d'attesa riceverà un solo avviso quando il kit sarà pronto. L'indirizzo email non verrà usato per altro e puoi chiederne la cancellazione in qualsiasi momento. Dettagli nell'<a href="privacy.html">informativa sulla privacy</a>.</p>
+    <p class="note">Il modulo verrà collegato a un servizio di invio quando il sito sarà pubblicato.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><strong>BELTRA GARAGE</strong><br>Progetti fatti in casa di elettronica, sim racing e stampa 3D.</div>
+  <div><strong>Link</strong><br><a href="https://github.com/beltragarage-hash">GitHub</a> · <a href="sostieni.html">Sostieni</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></div>
+  <div><strong>Licenza</strong><br>Uso personale libero, vendita non consentita. <a href="licenza.html">Dettagli sulla licenza</a></div>
+</div></footer>
+<script>
+{
+  const f=document.getElementById('f'),m=document.getElementById('msg');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const bad=[];
+    const nome=f.elements.nome,email=f.elements.email,ok=f.elements.consenso;
+    [nome,email].forEach(i=>i.removeAttribute('aria-invalid'));
+    if(!nome.value.trim()){nome.setAttribute('aria-invalid','true');bad.push(nome)}
+    if(!email.value||!email.checkValidity()){email.setAttribute('aria-invalid','true');bad.push(email)}
+    if(bad.length){m.textContent='Controlla i campi evidenziati: servono un nome e un\'email valida.';bad[0].focus();return}
+    if(!ok.checked){m.textContent='Per inviare devi accettare l\'informativa sulla privacy.';ok.focus();return}
+    m.textContent='Il modulo non è ancora collegato: il messaggio non è stato inviato.';
+  });
+}
+</script>
+<script>
+{const b=document.querySelector(".menu"),n=document.getElementById("nav");if(b&&n){b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);n.classList.toggle("open",o)});n.addEventListener("click",e=>{if(e.target.closest("a")){b.setAttribute("aria-expanded","false");n.classList.remove("open")}})}document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus()}});document.documentElement.classList.add("js")}
+</script>
+</body>
+</html>
