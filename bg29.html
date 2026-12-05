@@ -42,7 +42,7 @@
     <span class="tag">Prototipo in sviluppo</span>
     <h1><span class="lime">BG29:</span> il cervello del volante G29</h1>
     <p>Una scheda elettronica che ho progettato per il Logitech G29. Sostituisce l'elettronica originale del volante, legge pulsanti ed encoder e aggiunge un cruscotto con la telemetria di Gran Turismo 7, ricevuta direttamente dalla PlayStation via Wi-Fi.</p>
-    <div class="btns"><a class="btn" href="#come-funziona">Come funziona</a><a class="btn ghost" href="#download">Download</a></div>
+    <div class="btns"><a class="btn" href="#come-funziona">Come funziona</a><a class="btn ghost" href="#modello-3d">Guarda in 3D</a></div>
   </div>
   <figure style="margin:0"><img src="assets/bg29.svg" alt="Disegno della scheda BG29 con ESP32-S3, shift register e connettori" width="600" height="400"></figure>
 </div></section>
@@ -51,10 +51,18 @@
 <section class="band" id="modello-3d"><div class="wrap split">
   <div>
     <h2>Modello 3D</h2>
-    <p>Qui potrai ruotare e ingrandire la scheda con il mouse o con il dito. Il modello è solo da guardare: finché la BG29 è un prototipo, i file di produzione restano privati.</p>
-    <p class="note">Il visualizzatore arriva con l'esportazione 3D da EasyEDA.</p>
+    <p>Gira la scheda trascinandola con il mouse o con il dito. Con la rotella o con due dita la ingrandisci; un doppio clic la rimette dritta.</p>
+    <p>È la versione v3.3: 90 × 60 mm, quattro fori M3, il modulo ESP32-S3 con l'antenna sul bordo e i 24 connettori dei pulsanti.</p>
+    <p class="note">Modello indicativo: forma, fori e modulo ESP32 sono quelli reali, la disposizione degli altri componenti è semplificata. Il modello è solo da guardare.</p>
   </div>
-  <div class="viewer" role="img" aria-label="Spazio per il visualizzatore 3D della scheda">Visualizzatore 3D<br>in arrivo</div>
+  <div class="viewer3d">
+    <canvas id="bg29-3d" tabindex="0" role="img" aria-label="Modello 3D interattivo della scheda BG29 v3.3: circuito nero 90 per 60 millimetri con modulo ESP32-S3 in alto a destra, connettore G29 a 7 poli, tre shift register e 24 connettori bianchi per i pulsanti. Usa le frecce per ruotarlo e più o meno per ingrandire."></canvas>
+    <div class="v3d-ctrl">
+      <button class="btn ghost" type="button" id="v3d-auto" aria-pressed="true">Ferma</button>
+      <button class="btn ghost" type="button" id="v3d-top">Dall'alto</button>
+      <button class="btn ghost" type="button" id="v3d-reset">Reimposta</button>
+    </div>
+  </div>
 </div></section>
 
 <section class="band dark" id="versioni"><div class="wrap">
@@ -109,6 +117,7 @@
   <div><strong>Link</strong><br><a href="https://github.com/beltragarage-hash">GitHub</a> · <a href="sostieni.html">Sostieni</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></div>
   <div><strong>Licenza</strong><br>Uso personale libero, vendita non consentita. <a href="licenza.html">Dettagli sulla licenza</a></div>
 </div></footer>
+<script src="assets/bg29-3d.js" defer></script>
 <script>
 {const b=document.querySelector(".menu"),n=document.getElementById("nav");if(b&&n){b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);n.classList.toggle("open",o)});n.addEventListener("click",e=>{if(e.target.closest("a")){b.setAttribute("aria-expanded","false");n.classList.remove("open")}})}document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus()}});document.documentElement.classList.add("js")}
 </script>
