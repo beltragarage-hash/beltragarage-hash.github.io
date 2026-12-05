@@ -39,6 +39,23 @@
     float s = pow(max(dot(reflect(-u_light, n), u_view), 0.0), 24.0) * 0.25;
     o = vec4(c*(0.28 + 0.22*h + 0.62*d) + s, 1.0);
   }`;
+  // serigrafia: un rettangolo con trasparenza appena sopra la superficie della scheda
+  const VS2 = `#version 300 es
+  in vec2 a_xz; in vec2 a_uv;
+  uniform float ca, sa, cb, sb, kx, ky, y0;
+  out vec2 v_uv;
+  void main(){
+    vec3 p = vec3(a_xz.x, y0, a_xz.y);
+    float x1 = p.x*ca + p.z*sa, z1 = -p.x*sa + p.z*ca;
+    float y2 = p.y*cb - z1*sb, z2 = p.y*sb + z1*cb;
+    v_uv = a_uv;
+    gl_Position = vec4(x1*kx, y2*ky, -z2/200.0, 1.0);
+  }`;
+  const FS2 = `#version 300 es
+  precision highp float;
+  in vec2 v_uv; uniform sampler2D t; uniform float lit;
+  out vec4 o;
+  void main(){ vec4 c = texture(t, v_uv); o = vec4(vec3(0.93*lit), c.a); }`;
   function sh(t, src) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
   let prog;
   try {
@@ -48,13 +65,21 @@
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   } catch (e) { fallback(); return; }
+  let prog2 = null;
+  try {
+    prog2 = gl.createProgram();
+    gl.attachShader(prog2, sh(gl.VERTEX_SHADER, VS2)); gl.attachShader(prog2, sh(gl.FRAGMENT_SHADER, FS2));
+    gl.bindAttribLocation(prog2, 0, 'a_xz'); gl.bindAttribLocation(prog2, 1, 'a_uv');
+    gl.linkProgram(prog2);
+    if (!gl.getProgramParameter(prog2, gl.LINK_STATUS)) prog2 = null;
+  } catch (e) { prog2 = null; }
   const U = n => gl.getUniformLocation(prog, n);
   const u = { ca: U('ca'), sa: U('sa'), cb: U('cb'), sb: U('sb'), kx: U('kx'), ky: U('ky'), pal: U('u_pal'), view: U('u_view'), light: U('u_light') };
 
   const START = { yaw: -0.5, pitch: 0.95, zoom: 1 };
   let yaw = START.yaw, pitch = START.pitch, zoom = START.zoom;
   let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let nt = 0, ready = false, dirty = true, cw = 0, ch = 0;
+  let nt = 0, vaoMesh = null, ready = false, dirty = true, cw = 0, ch = 0;
 
   async function load() {
     say('Caricamento del modello 3D…');
@@ -81,7 +106,32 @@
     gl.useProgram(prog);
     const pal = new Float32Array(120); head.palette.forEach((c, i) => { if (i < 40) pal.set(c, i * 3); });
     gl.uniform3fv(u.pal, pal);
-    nt = head.nt; ready = true; dirty = true; say('');
+    nt = head.nt; vaoMesh = vao; ready = true; dirty = true; say('');
+    if (prog2 && cv.dataset.silk) loadSilk(cv.dataset.silk).catch(() => {});
+  }
+
+  // Serigrafia: immagine di 356,7 × 235,1 unità EasyEDA (10 mil) con origine in (4044,6; 3046,6)
+  let vaoSilk = null, texSilk = null, us = null;
+  async function loadSilk(url) {
+    const img = new Image(); img.decoding = 'async'; img.src = url; await img.decode();
+    const k = 0.254, cx = 4222.954, cy = 3164.158, x0 = 4044.6, y0 = 3046.6, w = 356.7, h = 235.1;
+    const X = u => (x0 + u - cx) * k, Z = v => (y0 + v - cy) * k;
+    const q = new Float32Array([X(0), Z(0), 0, 0, X(w), Z(0), 1, 0, X(0), Z(h), 0, 1, X(w), Z(h), 1, 1]);
+    vaoSilk = gl.createVertexArray(); gl.bindVertexArray(vaoSilk);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, q, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+    gl.bindVertexArray(null);
+    texSilk = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texSilk);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const an = gl.getExtension('EXT_texture_filter_anisotropic');
+    if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    const G = n => gl.getUniformLocation(prog2, n);
+    us = { ca: G('ca'), sa: G('sa'), cb: G('cb'), sb: G('sb'), kx: G('kx'), ky: G('ky'), y0: G('y0'), t: G('t'), lit: G('lit') };
+    dirty = true;
   }
 
   function draw() {
@@ -90,6 +140,7 @@
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!ready) return;
     gl.enable(gl.DEPTH_TEST);
+    gl.useProgram(prog);
     const ca = Math.cos(yaw), sa = Math.sin(yaw), cb = Math.cos(pitch), sb = Math.sin(pitch);
     const scale = Math.min(cw / 112, ch / 82) * zoom;
     gl.uniform1f(u.ca, ca); gl.uniform1f(u.sa, sa); gl.uniform1f(u.cb, cb); gl.uniform1f(u.sb, sb);
@@ -97,7 +148,19 @@
     gl.uniform3f(u.view, -sa * cb, sb, ca * cb);   // verso chi guarda, nelle coordinate del modello
     const l = [0.35, 0.85, 0.4], m = Math.hypot(...l);
     gl.uniform3f(u.light, l[0] / m, l[1] / m, l[2] / m);
+    gl.bindVertexArray(vaoMesh);
     gl.drawElements(gl.TRIANGLES, nt * 3, gl.UNSIGNED_INT, 0);
+    if (vaoSilk && us) {
+      gl.useProgram(prog2); gl.bindVertexArray(vaoSilk);
+      gl.uniform1f(us.ca, ca); gl.uniform1f(us.sa, sa); gl.uniform1f(us.cb, cb); gl.uniform1f(us.sb, sb);
+      gl.uniform1f(us.kx, scale * 2 / cw); gl.uniform1f(us.ky, scale * 2 / ch);
+      gl.uniform1f(us.y0, 2.545);   // superficie della scheda a 2,54 mm nel modello, sotto le piazzole
+      gl.uniform1f(us.lit, 0.28 + 0.22 + 0.62 * (0.85 / Math.hypot(0.35, 0.85, 0.4)));
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texSilk); gl.uniform1i(us.t, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+    }
   }
 
   function resize() {
