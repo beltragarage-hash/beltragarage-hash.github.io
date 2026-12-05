@@ -53,10 +53,11 @@
     <h2>Modello 3D</h2>
     <p>Gira la scheda trascinandola con il mouse o con il dito. Con la rotella o con due dita la ingrandisci; un doppio clic la rimette dritta.</p>
     <p>È la versione v3.3: 90 × 60 mm, quattro fori M3, il modulo ESP32-S3 con l'antenna sul bordo e i 24 connettori dei pulsanti.</p>
-    <p class="note">Modello indicativo: forma, fori e modulo ESP32 sono quelli reali, la disposizione degli altri componenti è semplificata. Il modello è solo da guardare.</p>
+    <p class="note">Il modello viene direttamente dal progetto EasyEDA della scheda. È solo da guardare: i file di produzione restano privati.</p>
   </div>
   <div class="viewer3d">
-    <canvas id="bg29-3d" tabindex="0" role="img" aria-label="Modello 3D interattivo della scheda BG29 v3.3: circuito nero 90 per 60 millimetri con modulo ESP32-S3 in alto a destra, connettore G29 a 7 poli, tre shift register e 24 connettori bianchi per i pulsanti. Usa le frecce per ruotarlo e più o meno per ingrandire."></canvas>
+    <p class="v3d-msg" id="v3d-msg" role="status" hidden></p>
+    <canvas id="bg29-3d" data-model="assets/bg29-v3.3.json" tabindex="0" role="img" aria-label="Modello 3D interattivo della scheda BG29 v3.3: circuito di 90 per 60 millimetri con il modulo ESP32-S3 in alto a destra, il connettore G29 a 7 poli, gli shift register e i 24 connettori dei pulsanti. Usa le frecce per ruotarlo e più o meno per ingrandire."></canvas>
     <div class="v3d-ctrl">
       <button class="btn ghost" type="button" id="v3d-auto" aria-pressed="true">Ferma</button>
       <button class="btn ghost" type="button" id="v3d-top">Dall'alto</button>
@@ -117,6 +118,7 @@
   <div><strong>Link</strong><br><a href="https://github.com/beltragarage-hash">GitHub</a> · <a href="sostieni.html">Sostieni</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></div>
   <div><strong>Licenza</strong><br>Uso personale libero, vendita non consentita. <a href="licenza.html">Dettagli sulla licenza</a></div>
 </div></footer>
+<script src="assets/bg29-3d-fallback.js" defer></script>
 <script src="assets/bg29-3d.js" defer></script>
 <script>
 {const b=document.querySelector(".menu"),n=document.getElementById("nav");if(b&&n){b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);n.classList.toggle("open",o)});n.addEventListener("click",e=>{if(e.target.closest("a")){b.setAttribute("aria-expanded","false");n.classList.remove("open")}})}document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus()}});document.documentElement.classList.add("js")}
