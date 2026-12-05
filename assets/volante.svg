@@ -1,50 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Disegno del volante LMH di Beltra Garage: impugnature laterali, display centrale, pulsanti, encoder e palette">
-  <defs>
-    <linearGradient id="carbon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#1c1f24"/>
-    </linearGradient>
-    <linearGradient id="grip" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2a2d33"/><stop offset=".5" stop-color="#40454e"/><stop offset="1" stop-color="#2a2d33"/>
-    </linearGradient>
-    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0d2233"/><stop offset="1" stop-color="#05101a"/>
-    </linearGradient>
-    <radialGradient id="knob"><stop offset="0" stop-color="#9aa1ab"/><stop offset="1" stop-color="#3b4048"/></radialGradient>
-    <g id="btn"><circle r="13" fill="#111" /><circle r="10" fill="#2b2f36" stroke="#5a616b" stroke-width="1.5"/></g>
-    <g id="enc"><circle r="17" fill="#0e0f12"/><circle r="14" fill="url(#knob)"/><rect x="-1.5" y="-13" width="3" height="9" fill="#cfff00"/></g>
-  </defs>
-  <ellipse cx="300" cy="372" rx="230" ry="14" fill="#000" opacity=".35"/>
-  <!-- palette dietro -->
-  <path d="M70 120 L20 100 L18 230 L70 250 Z" fill="#cfff00"/>
-  <path d="M530 120 L580 100 L582 230 L530 250 Z" fill="#cfff00"/>
-  <!-- corpo -->
-  <path d="M120 70 H480 Q520 70 532 110 L560 230 Q568 300 520 330 L470 352 H130 L80 330 Q32 300 40 230 L68 110 Q80 70 120 70 Z" fill="url(#carbon)" stroke="#555b64" stroke-width="2"/>
-  <!-- impugnature -->
-  <path d="M68 110 Q60 200 70 320 L110 340 Q96 220 112 96 Z" fill="url(#grip)"/>
-  <path d="M532 110 Q540 200 530 320 L490 340 Q504 220 488 96 Z" fill="url(#grip)"/>
-  <!-- luci cambiata -->
-  <g>
-    <rect x="200" y="82" width="200" height="12" rx="6" fill="#0a0b0d"/>
-    <circle cx="212" cy="88" r="4" fill="#25d366"/><circle cx="228" cy="88" r="4" fill="#25d366"/><circle cx="244" cy="88" r="4" fill="#25d366"/><circle cx="260" cy="88" r="4" fill="#25d366"/>
-    <circle cx="276" cy="88" r="4" fill="#ffcc00"/><circle cx="292" cy="88" r="4" fill="#ffcc00"/><circle cx="308" cy="88" r="4" fill="#ffcc00"/><circle cx="324" cy="88" r="4" fill="#ffcc00"/>
-    <circle cx="340" cy="88" r="4" fill="#cfff00"/><circle cx="356" cy="88" r="4" fill="#cfff00"/><circle cx="372" cy="88" r="4" fill="#3d7bff"/><circle cx="388" cy="88" r="4" fill="#3d7bff"/>
-  </g>
-  <!-- display -->
-  <rect x="208" y="106" width="184" height="118" rx="8" fill="#0a0b0d"/>
-  <rect x="216" y="114" width="168" height="102" rx="4" fill="url(#screen)"/>
-  <text x="300" y="186" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="64" fill="#ffffff">4</text>
-  <text x="228" y="134" font-family="Barlow,Arial,sans-serif" font-size="12" fill="#8fd3ff">1:47.3</text>
-  <text x="372" y="134" text-anchor="end" font-family="Barlow,Arial,sans-serif" font-size="12" fill="#25d366">-0.21</text>
-  <text x="228" y="206" font-family="Barlow,Arial,sans-serif" font-size="12" fill="#cfd6df">218 km/h</text>
-  <text x="372" y="206" text-anchor="end" font-family="Barlow,Arial,sans-serif" font-size="12" fill="#ffcc00">FUEL 62%</text>
-  <!-- pulsanti -->
-  <use href="#btn" x="160" y="130"/><use href="#btn" x="160" y="170"/><use href="#btn" x="160" y="210"/>
-  <use href="#btn" x="440" y="130"/><use href="#btn" x="440" y="170"/><use href="#btn" x="440" y="210"/>
-  <circle cx="160" cy="250" r="13" fill="#cfff00"/><circle cx="440" cy="250" r="13" fill="#25d366"/>
-  <!-- encoder -->
-  <use href="#enc" x="230" y="268"/><use href="#enc" x="300" y="280"/><use href="#enc" x="370" y="268"/>
-  <!-- logo -->
-  <text x="300" y="330" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="16" letter-spacing="2" fill="#e8eaee">BELTRA GARAGE</text>
-  <!-- sgancio rapido -->
-  <circle cx="300" cy="372" r="0" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="121 254 1066 669" role="img" aria-label="Disegno frontale del volante LMH di Beltra Garage: piastra in carbonio, impugnature nere, sei pulsanti per lato, LED di cambiata colorati e display con la telemetria di Gran Turismo 7">
+<defs>
+<pattern id="carb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="8" height="8" fill="#2b2d31"/><rect width="4" height="4" fill="#3a3d42"/><rect x="4" y="4" width="4" height="4" fill="#3a3d42"/>
+<rect x="0" y="0" width="4" height="1" fill="#46494f"/><rect x="4" y="4" width="4" height="1" fill="#46494f"/></pattern>
+<linearGradient id="luce" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".09"/><stop offset=".34" stop-color="#fff" stop-opacity=".02"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="grip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0d0f"/><stop offset=".45" stop-color="#26272b"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+<pattern id="gomma" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="none"/><circle cx="2" cy="2" r=".7" fill="#000" opacity=".5"/></pattern>
+<radialGradient id="tasto" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e9e7e2"/><stop offset=".7" stop-color="#b9b6ae"/><stop offset="1" stop-color="#8d8a83"/></radialGradient>
+<filter id="omb" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<clipPath id="schermo"><rect x="524" y="375" width="259" height="174" rx="4"/></clipPath>
+</defs>
+<path d="M210,335L203,348L186,397L175,424L174,434L161,489L157,516L157,524L155,529L152,560L151,640L157,697L164,734L172,766L187,813L201,850L208,865L217,874L224,877L232,878L243,876L266,867L284,858L291,853L298,846L302,837L303,831L302,822L289,791L276,754L260,691L255,657L255,645L261,638L265,636L336,636L344,638L358,646L366,654L373,666L384,701L400,743L417,778L424,789L437,804L450,814L459,819L468,822L481,824L825,824L838,822L847,819L864,809L876,797L888,780L903,751L914,724L934,664L945,649L956,641L970,636L978,635L981,636L1042,636L1046,638L1052,645L1051,670L1044,704L1044,710L1042,713L1038,732L1026,771L1008,818L1006,819L1005,837L1009,846L1021,857L1047,870L1067,877L1077,878L1085,876L1091,873L1098,866L1111,836L1126,794L1135,764L1146,717L1154,660L1155,628L1156,627L1156,589L1155,588L1155,568L1150,518L1140,464L1134,443L1130,421L1101,343L1096,334L1086,324L1076,318L1057,313L1017,309L976,303L861,293L860,292L775,288L757,286L657,285L656,284L599,285L598,286L550,286L532,288L446,292L402,297L348,301L250,313L236,316L222,323ZM960,424L992,411L1003,413L1009,417L1015,424L1031,471L1045,527L1047,540L1040,547L1035,549L959,548L950,546L942,541L932,529L927,515L927,500L929,482L933,464L937,453L943,442L949,434ZM348,425L359,436L367,448L373,463L377,481L379,498L379,516L377,523L371,534L362,543L355,547L350,548L273,549L266,546L261,541L267,510L282,456L292,427L295,422L302,415L315,411Z" fill="#000" opacity=".55" fill-rule="evenodd" transform="translate(6,16)" filter="url(#omb)"/>
+<path d="M210,335L203,348L186,397L175,424L174,434L161,489L157,516L157,524L155,529L152,560L151,640L157,697L164,734L172,766L187,813L201,850L208,865L217,874L224,877L232,878L243,876L266,867L284,858L291,853L298,846L302,837L303,831L302,822L289,791L276,754L260,691L255,657L255,645L261,638L265,636L336,636L344,638L358,646L366,654L373,666L384,701L400,743L417,778L424,789L437,804L450,814L459,819L468,822L481,824L825,824L838,822L847,819L864,809L876,797L888,780L903,751L914,724L934,664L945,649L956,641L970,636L978,635L981,636L1042,636L1046,638L1052,645L1051,670L1044,704L1044,710L1042,713L1038,732L1026,771L1008,818L1006,819L1005,837L1009,846L1021,857L1047,870L1067,877L1077,878L1085,876L1091,873L1098,866L1111,836L1126,794L1135,764L1146,717L1154,660L1155,628L1156,627L1156,589L1155,588L1155,568L1150,518L1140,464L1134,443L1130,421L1101,343L1096,334L1086,324L1076,318L1057,313L1017,309L976,303L861,293L860,292L775,288L757,286L657,285L656,284L599,285L598,286L550,286L532,288L446,292L402,297L348,301L250,313L236,316L222,323ZM960,424L992,411L1003,413L1009,417L1015,424L1031,471L1045,527L1047,540L1040,547L1035,549L959,548L950,546L942,541L932,529L927,515L927,500L929,482L933,464L937,453L943,442L949,434ZM348,425L359,436L367,448L373,463L377,481L379,498L379,516L377,523L371,534L362,543L355,547L350,548L273,549L266,546L261,541L267,510L282,456L292,427L295,422L302,415L315,411Z" fill="url(#carb)" fill-rule="evenodd" stroke="#0b0b0c" stroke-width="2"/>
+<path d="M210,335L203,348L186,397L175,424L174,434L161,489L157,516L157,524L155,529L152,560L151,640L157,697L164,734L172,766L187,813L201,850L208,865L217,874L224,877L232,878L243,876L266,867L284,858L291,853L298,846L302,837L303,831L302,822L289,791L276,754L260,691L255,657L255,645L261,638L265,636L336,636L344,638L358,646L366,654L373,666L384,701L400,743L417,778L424,789L437,804L450,814L459,819L468,822L481,824L825,824L838,822L847,819L864,809L876,797L888,780L903,751L914,724L934,664L945,649L956,641L970,636L978,635L981,636L1042,636L1046,638L1052,645L1051,670L1044,704L1044,710L1042,713L1038,732L1026,771L1008,818L1006,819L1005,837L1009,846L1021,857L1047,870L1067,877L1077,878L1085,876L1091,873L1098,866L1111,836L1126,794L1135,764L1146,717L1154,660L1155,628L1156,627L1156,589L1155,588L1155,568L1150,518L1140,464L1134,443L1130,421L1101,343L1096,334L1086,324L1076,318L1057,313L1017,309L976,303L861,293L860,292L775,288L757,286L657,285L656,284L599,285L598,286L550,286L532,288L446,292L402,297L348,301L250,313L236,316L222,323ZM960,424L992,411L1003,413L1009,417L1015,424L1031,471L1045,527L1047,540L1040,547L1035,549L959,548L950,546L942,541L932,529L927,515L927,500L929,482L933,464L937,453L943,442L949,434ZM348,425L359,436L367,448L373,463L377,481L379,498L379,516L377,523L371,534L362,543L355,547L350,548L273,549L266,546L261,541L267,510L282,456L292,427L295,422L302,415L315,411Z" fill="url(#luce)" fill-rule="evenodd"/>
+<path d="M182,407L175,424L174,435L165,469L158,509L156,533L154,538L152,578L151,579L151,637L152,638L154,674L161,719L172,765L183,801L204,857L209,866L216,873L225,877L239,877L259,870L282,859L295,848L299,840L299,833L297,832L297,822L292,816L291,811L286,801L284,792L282,790L278,775L274,767L272,754L268,746L266,732L262,724L261,712L256,692L251,656L254,644L265,636L324,636L327,634L327,551L325,550L278,550L262,545L259,542L257,526L263,497L276,450L278,446L282,444L282,440L272,439L186,407Z" fill="url(#grip)" stroke="#000" stroke-width="1.5"/><path d="M182,407L175,424L174,435L165,469L158,509L156,533L154,538L152,578L151,579L151,637L152,638L154,674L161,719L172,765L183,801L204,857L209,866L216,873L225,877L239,877L259,870L282,859L295,848L299,840L299,833L297,832L297,822L292,816L291,811L286,801L284,792L282,790L278,775L274,767L272,754L268,746L266,732L262,724L261,712L256,692L251,656L254,644L265,636L324,636L327,634L327,551L325,550L278,550L262,545L259,542L257,526L263,497L276,450L278,446L282,444L282,440L272,439L186,407Z" fill="url(#gomma)"/>
+<path d="M1124,408L1115,409L1032,440L1025,439L1025,444L1029,448L1032,460L1034,463L1043,498L1044,507L1047,515L1047,521L1049,526L1048,541L1043,546L1029,550L980,550L979,551L979,634L982,636L1042,636L1046,638L1053,645L1055,652L1055,664L1051,691L1040,734L1040,738L1034,754L1033,764L1029,774L1026,777L1025,786L1023,788L1023,791L1018,801L1015,812L1008,824L1007,838L1013,850L1026,860L1047,870L1067,877L1082,877L1089,874L1097,867L1102,858L1119,814L1136,760L1147,711L1152,678L1154,646L1155,645L1155,623L1156,622L1155,571L1154,570L1153,545L1151,536L1150,520L1148,514L1148,508L1146,502L1141,469L1131,431L1130,421Z" fill="url(#grip)" stroke="#000" stroke-width="1.5"/><path d="M1124,408L1115,409L1032,440L1025,439L1025,444L1029,448L1032,460L1034,463L1043,498L1044,507L1047,515L1047,521L1049,526L1048,541L1043,546L1029,550L980,550L979,551L979,634L982,636L1042,636L1046,638L1053,645L1055,652L1055,664L1051,691L1040,734L1040,738L1034,754L1033,764L1029,774L1026,777L1025,786L1023,788L1023,791L1018,801L1015,812L1008,824L1007,838L1013,850L1026,860L1047,870L1067,877L1082,877L1089,874L1097,867L1102,858L1119,814L1136,760L1147,711L1152,678L1154,646L1155,645L1155,623L1156,622L1155,571L1154,570L1153,545L1151,536L1150,520L1148,514L1148,508L1146,502L1141,469L1131,431L1130,421Z" fill="url(#gomma)"/>
+<path d="M242,326L234,333L227,346L228,366L232,374L241,383L255,389L264,390L310,402L337,412L358,424L370,437L374,444L380,461L385,486L387,506L387,523L388,524L388,600L390,610L395,619L401,625L409,630L417,632L428,632L439,628L445,624L454,612L457,602L457,523L456,522L454,482L449,453L440,423L428,400L421,390L403,372L392,364L371,352L337,339L329,338L316,333L303,331L288,326L278,325L267,321L254,321Z" fill="#141416" stroke="#000" stroke-width="1.5"/>
+<path d="M1063,325L1053,321L1040,321L1036,323L1015,327L995,333L990,333L948,347L923,359L905,371L887,388L877,402L868,419L863,432L856,458L851,494L850,528L849,529L849,600L850,606L856,618L867,628L878,632L890,632L899,629L911,619L916,610L918,602L918,521L919,520L921,486L927,458L935,439L939,433L948,424L969,412L1014,397L1051,389L1065,383L1074,374L1077,369L1079,362L1079,347L1073,334Z" fill="#141416" stroke="#000" stroke-width="1.5"/>
+<path d="M468,327L466,331L466,563L467,566L472,571L475,572L831,572L837,568L840,561L840,550L839,549L839,537L840,536L840,522L839,521L839,509L840,508L840,494L839,493L839,481L840,480L840,466L839,465L840,353L839,352L840,333L838,328L834,324L828,322L810,321L785,317L774,317L761,315L750,316L749,314L739,314L738,313L719,314L718,312L703,313L702,311L676,311L675,313L669,313L668,312L656,312L655,310L643,310L642,312L637,313L628,313L627,311L603,311L602,313L588,312L587,314L568,313L567,315L556,314L555,316L544,315L543,317L533,316L532,318L520,317L511,318L507,321L487,321L483,323L474,323Z" fill="#121214" stroke="#000" stroke-width="1.5"/>
+<path d="M469,643L467,653L467,741L468,747L474,759L482,767L493,772L511,772L512,773L809,773L819,770L824,767L833,758L838,748L839,741L839,651L837,643L830,631L821,624L810,620L496,620L487,623L481,627L474,634Z" fill="#141416" stroke="#000" stroke-width="1.5"/>
+<g font-family="Archivo Black,Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle"><text x="653.5" y="693.0" font-size="34" fill="#cfff00" letter-spacing="1">BELTRA</text><text x="653.5" y="729.0" font-size="34" fill="none" stroke="#f2f2f2" stroke-width="1.6" letter-spacing="1">GARAGE</text></g>
+<circle cx="260.8" cy="357.0" r="22.0" fill="#000" opacity=".6"/><circle cx="260.8" cy="355.0" r="21.0" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="1045.3" cy="356.9" r="22.5" fill="#000" opacity=".6"/><circle cx="1045.3" cy="354.9" r="21.5" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="326.1" cy="373.8" r="22.5" fill="#000" opacity=".6"/><circle cx="326.1" cy="371.8" r="21.5" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="980.1" cy="373.8" r="22.5" fill="#000" opacity=".6"/><circle cx="980.1" cy="371.8" r="21.5" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="386.1" cy="404.7" r="22.5" fill="#000" opacity=".6"/><circle cx="386.1" cy="402.7" r="21.5" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="920.2" cy="405.0" r="22.5" fill="#000" opacity=".6"/><circle cx="920.2" cy="403.0" r="21.5" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="416.8" cy="465.2" r="22.0" fill="#000" opacity=".6"/><circle cx="416.8" cy="463.2" r="21.0" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="890.0" cy="465.4" r="22.0" fill="#000" opacity=".6"/><circle cx="890.0" cy="463.4" r="21.0" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="422.3" cy="532.6" r="22.0" fill="#000" opacity=".6"/><circle cx="422.3" cy="530.6" r="21.0" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="883.9" cy="532.6" r="22.0" fill="#000" opacity=".6"/><circle cx="883.9" cy="530.6" r="21.0" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="422.5" cy="600.1" r="22.5" fill="#000" opacity=".6"/><circle cx="422.5" cy="598.1" r="21.5" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="883.7" cy="600.0" r="22.5" fill="#000" opacity=".6"/><circle cx="883.7" cy="598.0" r="21.5" fill="url(#tasto)" stroke="#5f5c56" stroke-width="1"/>
+<circle cx="517.5" cy="342.2" r="11" fill="#22d34b" opacity=".55" filter="url(#glow)"/><circle cx="517.5" cy="342.2" r="6.8" fill="#22d34b"/><circle cx="515.5" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="544.6" cy="342.3" r="11" fill="#22d34b" opacity=".55" filter="url(#glow)"/><circle cx="544.6" cy="342.3" r="6.8" fill="#22d34b"/><circle cx="542.6" cy="340.3" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="571.6" cy="342.2" r="11" fill="#22d34b" opacity=".55" filter="url(#glow)"/><circle cx="571.6" cy="342.2" r="6.8" fill="#22d34b"/><circle cx="569.6" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="598.8" cy="342.2" r="11" fill="#22d34b" opacity=".55" filter="url(#glow)"/><circle cx="598.8" cy="342.2" r="6.8" fill="#22d34b"/><circle cx="596.8" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="625.9" cy="342.2" r="11" fill="#ffd400" opacity=".55" filter="url(#glow)"/><circle cx="625.9" cy="342.2" r="6.8" fill="#ffd400"/><circle cx="623.9" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="652.9" cy="342.2" r="11" fill="#ffd400" opacity=".55" filter="url(#glow)"/><circle cx="652.9" cy="342.2" r="6.8" fill="#ffd400"/><circle cx="650.9" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="679.9" cy="342.2" r="11" fill="#ffd400" opacity=".55" filter="url(#glow)"/><circle cx="679.9" cy="342.2" r="6.8" fill="#ffd400"/><circle cx="677.9" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="707.0" cy="342.3" r="11" fill="#ff2a1f" opacity=".55" filter="url(#glow)"/><circle cx="707.0" cy="342.3" r="6.8" fill="#ff2a1f"/><circle cx="705.0" cy="340.3" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="734.1" cy="342.2" r="11" fill="#ff2a1f" opacity=".55" filter="url(#glow)"/><circle cx="734.1" cy="342.2" r="6.8" fill="#ff2a1f"/><circle cx="732.1" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="761.1" cy="342.2" r="11" fill="#ff2a1f" opacity=".55" filter="url(#glow)"/><circle cx="761.1" cy="342.2" r="6.8" fill="#ff2a1f"/><circle cx="759.1" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<circle cx="788.2" cy="342.2" r="11" fill="#2f7bff" opacity=".55" filter="url(#glow)"/><circle cx="788.2" cy="342.2" r="6.8" fill="#2f7bff"/><circle cx="786.2" cy="340.2" r="2.2" fill="#fff" opacity=".7"/>
+<rect x="521" y="372" width="265" height="180" rx="6" fill="#050506"/>
+<g clip-path="url(#schermo)">
+<svg x="524" y="375" width="259" height="174" viewBox="0 0 480 320" preserveAspectRatio="none">
+<rect width="480" height="320" fill="#05080d"/>
+<g font-family="Arial Narrow,Arial,sans-serif" font-weight="700">
+<rect x="8.0" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="31.2" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="54.4" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="77.6" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="100.8" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="124.0" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="147.2" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="170.4" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="193.6" y="8" width="20" height="16" rx="2" fill="#22d34b"/>
+<rect x="216.8" y="8" width="20" height="16" rx="2" fill="#ffd400"/>
+<rect x="240.0" y="8" width="20" height="16" rx="2" fill="#ffd400"/>
+<rect x="263.2" y="8" width="20" height="16" rx="2" fill="#ffd400"/>
+<rect x="286.4" y="8" width="20" height="16" rx="2" fill="#ffd400"/>
+<rect x="309.6" y="8" width="20" height="16" rx="2" fill="#ffd400"/>
+<rect x="332.8" y="8" width="20" height="16" rx="2" fill="#ff2a1f"/>
+<rect x="356.0" y="8" width="20" height="16" rx="2" fill="#ff2a1f"/>
+<rect x="379.2" y="8" width="20" height="16" rx="2" fill="#ff2a1f"/>
+<rect x="402.4" y="8" width="20" height="16" rx="2" fill="#1a2230"/>
+<rect x="425.6" y="8" width="20" height="16" rx="2" fill="#1a2230"/>
+<rect x="448.8" y="8" width="20" height="16" rx="2" fill="#1a2230"/>
+<text x="240" y="44" font-size="13" fill="#7f8a99" text-anchor="middle">7350 RPM</text>
+<text x="240" y="196" font-size="150" fill="#ffffff" text-anchor="middle">4</text>
+<text x="240" y="232" font-size="30" fill="#ffffff" text-anchor="middle">218<tspan font-size="16" fill="#7f8a99"> km/h</tspan></text>
+<g font-size="15" fill="#7f8a99"><text x="14" y="70">GIRO</text><text x="14" y="128">MIGLIORE</text><text x="14" y="186">DELTA</text>
+<text x="466" y="70" text-anchor="end">CARBURANTE</text><text x="466" y="128" text-anchor="end">GIRI</text><text x="466" y="186" text-anchor="end">POSIZIONE</text></g>
+<g font-size="30" fill="#ffffff"><text x="14" y="100">1:47.326</text><text x="14" y="158" fill="#c77dff">1:46.902</text><text x="14" y="216" fill="#22d34b">-0.214</text>
+<text x="466" y="100" text-anchor="end">62%<tspan font-size="18" fill="#7f8a99"> 8.4 giri</tspan></text><text x="466" y="158" text-anchor="end">7/20</text><text x="466" y="216" text-anchor="end">P3</text></g>
+<rect x="14" y="244" width="52" height="30" rx="5" fill="#22d34b"/><text x="40" y="265" font-size="17" fill="#05080d" text-anchor="middle">88°</text>
+<rect x="72" y="244" width="52" height="30" rx="5" fill="#22d34b"/><text x="98" y="265" font-size="17" fill="#05080d" text-anchor="middle">92°</text>
+<rect x="14" y="280" width="52" height="30" rx="5" fill="#ffd400"/><text x="40" y="301" font-size="17" fill="#05080d" text-anchor="middle">97°</text>
+<rect x="72" y="280" width="52" height="30" rx="5" fill="#ffd400"/><text x="98" y="301" font-size="17" fill="#05080d" text-anchor="middle">99°</text>
+<g font-size="14" fill="#7f8a99"><text x="200" y="260">FRENO</text><text x="200" y="292">GAS</text></g>
+<rect x="262" y="248" width="80" height="14" rx="3" fill="#1a2230"/><rect x="262" y="248" width="16" height="14" rx="3" fill="#ff2a1f"/>
+<rect x="262" y="280" width="80" height="14" rx="3" fill="#1a2230"/><rect x="262" y="280" width="70" height="14" rx="3" fill="#22d34b"/>
+<rect x="356" y="244" width="52" height="30" rx="5" fill="#ffd400"/><text x="382" y="264" font-size="15" fill="#05080d" text-anchor="middle">TCS</text>
+<rect x="414" y="244" width="52" height="30" rx="5" fill="#1a2230"/><text x="440" y="264" font-size="15" fill="#5c6675" text-anchor="middle">ASM</text>
+<rect x="356" y="280" width="52" height="30" rx="5" fill="#ffd400"/><text x="382" y="300" font-size="15" fill="#05080d" text-anchor="middle">ABS</text>
+<text x="442" y="300" font-size="11" fill="#5c6675" text-anchor="middle">GT7</text>
+</g></svg></g>
 </svg>
