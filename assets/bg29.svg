@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Disegno della scheda BG29: circuito stampato con ESP32, shift register, connettori per pulsanti ed encoder">
+  <defs>
+    <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5c3a"/><stop offset="1" stop-color="#0f3b24"/></linearGradient>
+    <g id="pin"><rect width="16" height="22" rx="2" fill="#f1f1f1"/><rect x="4" y="5" width="8" height="5" fill="#222"/><rect x="4" y="12" width="8" height="5" fill="#222"/></g>
+    <g id="ic"><rect width="54" height="26" rx="2" fill="#1a1a1a"/><circle cx="7" cy="7" r="2.5" fill="#444"/></g>
+    <g id="cap"><rect width="10" height="6" fill="#c8a36a"/></g>
+  </defs>
+  <ellipse cx="300" cy="372" rx="240" ry="14" fill="#000" opacity=".35"/>
+  <rect x="60" y="40" width="480" height="310" rx="18" fill="url(#pcb)" stroke="#2e8a55" stroke-width="2"/>
+  <!-- piste -->
+  <g stroke="#3fae6e" stroke-width="3" fill="none" opacity=".75">
+    <path d="M140 120 H230 V170"/><path d="M140 140 H210 V230 H260"/><path d="M380 110 V150 H460"/><path d="M330 200 H420 V260"/>
+    <path d="M200 280 H340 V240"/><path d="M110 200 H180 V300"/><path d="M460 200 V300 H380"/>
+  </g>
+  <!-- fori di fissaggio -->
+  <g fill="#0b2516" stroke="#c9b37a" stroke-width="4"><circle cx="88" cy="68" r="8"/><circle cx="512" cy="68" r="8"/><circle cx="88" cy="322" r="8"/><circle cx="512" cy="322" r="8"/></g>
+  <!-- ESP32 -->
+  <rect x="250" y="90" width="110" height="130" rx="4" fill="#2c2f34"/>
+  <rect x="262" y="102" width="86" height="80" rx="2" fill="#bfc4ca"/>
+  <text x="305" y="148" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="700" font-size="15" fill="#2c2f34">ESP32-S3</text>
+  <path d="M265 196 h80 M265 204 h80" stroke="#c9b37a" stroke-width="3"/>
+  <!-- shift register -->
+  <use href="#ic" x="110" y="160"/><use href="#ic" x="110" y="210"/><use href="#ic" x="400" y="160"/><use href="#ic" x="400" y="210"/>
+  <!-- condensatori -->
+  <use href="#cap" x="180" y="168"/><use href="#cap" x="180" y="218"/><use href="#cap" x="380" y="168"/><use href="#cap" x="380" y="218"/>
+  <!-- connettori in alto -->
+  <use href="#pin" x="110" y="58"/><use href="#pin" x="136" y="58"/><use href="#pin" x="162" y="58"/><use href="#pin" x="188" y="58"/>
+  <use href="#pin" x="396" y="58"/><use href="#pin" x="422" y="58"/><use href="#pin" x="448" y="58"/><use href="#pin" x="474" y="58"/>
+  <!-- connettori in basso -->
+  <use href="#pin" x="120" y="290"/><use href="#pin" x="146" y="290"/><use href="#pin" x="230" y="290"/><use href="#pin" x="256" y="290"/><use href="#pin" x="340" y="290"/><use href="#pin" x="366" y="290"/><use href="#pin" x="450" y="290"/><use href="#pin" x="476" y="290"/>
+  <!-- connettore G29 -->
+  <rect x="266" y="250" width="80" height="24" rx="3" fill="#f1f1f1"/>
+  <g fill="#222"><rect x="272" y="257" width="7" height="10"/><rect x="282" y="257" width="7" height="10"/><rect x="292" y="257" width="7" height="10"/><rect x="302" y="257" width="7" height="10"/><rect x="312" y="257" width="7" height="10"/><rect x="322" y="257" width="7" height="10"/><rect x="332" y="257" width="7" height="10"/></g>
+  <!-- serigrafia -->
+  <g font-family="Barlow,Arial,sans-serif" font-size="11" fill="#e8f2ec">
+    <text x="306" y="244" text-anchor="middle">G29 7 PIN</text>
+    <text x="150" y="102" text-anchor="middle">PULSANTI</text>
+    <text x="448" y="102" text-anchor="middle">ENCODER</text>
+  </g>
+  <text x="96" y="338" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="16" letter-spacing="1.5" fill="#ffffff">BG29 SIM-RACING · BELTRA GARAGE</text>
+</svg>
