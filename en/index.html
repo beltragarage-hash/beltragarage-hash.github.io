@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beltra Garage</title>
+<meta name="description" content="Beltra Garage: home-made electronics, sim racing gear, robots and 3D printing. BG29 board for the Logitech G29 wheel and a Le Mans Hypercar style wheel.">
+<link rel="canonical" href="https://beltragarage-hash.github.io/en/">
+<link rel="alternate" hreflang="it" href="https://beltragarage-hash.github.io/">
+<link rel="alternate" hreflang="en" href="https://beltragarage-hash.github.io/en/">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta property="og:image" content="https://beltragarage-hash.github.io/assets/logo.png">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Beltra Garage","url":"https://beltragarage-hash.github.io/en/","inLanguage":"en",
+ "about":{"@type":"Person","name":"Beltra","alternateName":"Beltra Garage","sameAs":["https://github.com/beltragarage-hash"]}}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><span><i>BELTRA</i> <b>GARAGE</b></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <nav class="nav" id="nav" aria-label="Main menu">
+    <a href="./" aria-current="page">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="../sostieni.html" hreflang="it">Support</a>
+    <a class="lang" href="../" hreflang="it" lang="it">IT</a>
+  </nav>
+</div></header>
+
+<main id="contenuto">
+<section class="band hero dark"><div class="wrap">
+  <div>
+    <span class="tag">Made in the garage</span>
+    <h1><span class="lime">What I can&rsquo;t find,</span> <span class="out">I build.</span></h1>
+    <p>I'm <strong>Beltra</strong>. In my garage I design and build all sorts of things: electronics, sim racing gear, robots, 3D printing machines and tools for building other things.</p>
+    <div class="btns"><a class="btn" href="#projects">See the projects</a><a class="btn ghost" href="https://github.com/beltragarage-hash">My GitHub</a></div>
+  </div>
+  <figure style="margin:0"><img src="../assets/volante.svg" alt="Drawing of the LMH wheel with central display, buttons, encoders and red paddles" width="600" height="400"></figure>
+</div></section>
+<div class="kerb" aria-hidden="true"></div>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="status">Working prototype</div>
+      <h3>BG29 board</h3>
+      <p>A board that replaces the electronics of the Logitech G29 wheel. It reads buttons and encoders and shows Gran Turismo 7 telemetry on a Nextion dashboard over Wi-Fi.</p>
+      <a class="btn" href="../bg29.html" hreflang="it">Read more (Italian)</a>
+    </article>
+    <article class="card">
+      <div class="status">Almost finished</div>
+      <h3>LMH wheel</h3>
+      <p>A Le Mans Hypercar style sim wheel for the G29 base, with magnetic paddles, a dashboard, encoders and a 3D printed quick release.</p>
+      <a class="btn" href="../volante.html" hreflang="it">Read more (Italian)</a>
+    </article>
+  </div>
+  <p class="note" style="margin-top:20px">The full project pages are in Italian for now; English versions are coming.</p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><strong>BELTRA GARAGE</strong><br>Home-made electronics, sim racing and 3D printing.</div>
+  <div><strong>Links</strong><br><a href="https://github.com/beltragarage-hash">GitHub</a> · <a href="../contatti.html" hreflang="it">Contact</a> · <a href="../privacy.html" hreflang="it">Privacy (Italian)</a></div>
+  <div><strong>License</strong><br>Free for personal use, no commercial use (CC BY-NC-SA 4.0).</div>
+</div></footer>
+<script>
+{const b=document.querySelector(".menu"),n=document.getElementById("nav");if(b&&n){b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);n.classList.toggle("open",o)});n.addEventListener("click",e=>{if(e.target.closest("a")){b.setAttribute("aria-expanded","false");n.classList.remove("open")}})}document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus()}});document.documentElement.classList.add("js")}
+</script>
+</body>
+</html>
